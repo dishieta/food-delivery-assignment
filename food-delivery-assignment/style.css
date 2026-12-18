@@ -1,0 +1,458 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial;
+    font-weight: 500;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 4%;
+    background-color: white;
+    gap: 10px;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: bold;
+    color: black;
+    text-decoration: none;
+}
+
+.bite {
+    color: #ff5a36;
+}
+
+.icon {
+    background-color: #ff5a36;
+    padding: 10px;
+    border-radius: 10px;
+}
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+nav a {
+    position: relative;
+    text-decoration: none;
+    color: #3a3a52;
+    font-weight: bold;
+    padding: 8px 14px;
+    border-radius: 10px;
+    transition: color 0.25s ease, background-color 0.25s ease;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    bottom: 3px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background-color: #ff5a36;
+    transition: all 0.25s ease;
+    transform: translateX(-50%);
+}
+
+nav a:hover {
+    color: #ff5a36;
+    background-color: rgba(255, 90, 54, 0.12);
+}
+
+nav a:hover::after {
+    width: 65%;
+}
+
+button {
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    border-radius: 22px;
+    transition: all 0.25s ease;
+}
+
+.login-btn {
+    padding: 10px 22px;
+    background-color: black;
+    color: white;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+.login-btn:hover {
+    background-color: #ff5a36;
+    transform: translateY(-4px);
+    box-shadow: 0 0 12px rgba(255, 90, 54, 0.7),
+                0 0 25px rgba(255, 90, 54, 0.45);
+}
+
+.explore-btn {
+    padding: 20px 30px;
+    border-radius: 27px;
+    background-color: #ff5a36;
+    color: white;
+    box-shadow: 0 0 12px rgba(255, 90, 54, 0.7),
+                0 0 25px rgba(255, 90, 54, 0.45);
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+.explore-btn:hover {
+    background-color: #e44825;
+    transform: translateY(-4px);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+a:focus,
+button:focus {
+    outline: 3px solid #ff5a36;
+    outline-offset: 2px;
+}
+
+.hero-content {
+    padding: 68px 7%;
+    background: linear-gradient(135deg, #1e1b4b 0%, #31102f 50%, #7c2d12 100%);
+    color: white;
+    text-align: center;
+    animation: bannerSlideUp 0.7s ease forwards;
+}
+
+@keyframes bannerSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-content h1 {
+    font-size: 2.4rem;
+    font-weight: bolder;
+    margin-bottom: 14px;
+}
+
+.hero-content h1::before {
+    content: "✨";
+    color: #ff5a36;
+    margin-right: 6px;
+}
+
+.hero-content p {
+    max-width: 720px;
+    margin: 0 auto 26px;
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.restraunt-section {
+    padding: 60px 7% 70px;
+}
+
+.restraunt-heading {
+    margin-bottom: 40px;
+}
+
+.restraunt-heading h1 {
+    font-size: 2.5rem;
+    font-weight: bolder;
+    color: black;
+    margin-bottom: 20px;
+}
+
+.restraunt-heading h1::first-letter {
+    font-size: 3rem;
+    color: #ff5a36;
+}
+
+.restraunt-heading h1::after {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 5px;
+    background-color: #ff5a36;
+    border-radius: 2px;
+    margin: 10px 0 0;
+}
+
+.restraunt-heading p {
+    color: grey;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.restraunt-gird {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.restraunt-card {
+    position: relative;
+    width: calc((100% - 48px) / 3);
+    background-color: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s ease-in-out, box-shadow 0.25s ease;
+    animation: cardEntrance 0.6s ease both;
+}
+
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.restraunt-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 28px rgba(34, 34, 59, 0.14);
+    border: 2px solid #ff5a36;
+    background-color: rgba(255, 90, 54, 0.18);
+    box-shadow: 0 0 15px rgba(255, 90, 54, 0.35),
+                0 0 30px rgba(255, 90, 54, 0.2);
+}
+
+.restraunt-card:nth-child(odd) {
+    border-top: 4px solid #ff5a36;
+}
+
+.restraunt-card:first-child {
+    border: 3px solid #f4b400;
+    box-shadow: 0 0 12px rgba(244, 180, 0, 0.3),
+                0 0 25px rgba(244, 180, 0, 0.18);
+}
+.img-container img {
+    transition: transform 0.4s ease;
+}
+
+.restraunt-card:hover .img-container img {
+    transform: scale(1.1);
+}
+
+.restraunt-btn {
+    width: 100%;
+    padding: 10px;
+    margin-top: 18px;
+    background-color: #ffddd2;
+    color: #ff5a36;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.restraunt-btn:hover {
+    background-color: #ff5a36;
+    color: white;
+    transform: translateY(-3px);
+}
+
+.img-container {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+}
+
+.img-container img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.offer {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background-color: #ff5a36;
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 20px;
+}
+
+.restraunt-card:nth-child(2) .offer,
+.restraunt-card:nth-child(5) .offer {
+    background-color: #198754;
+}
+
+.featured {
+    display: none;
+}
+
+.restraunt-card:first-child .featured {
+    display: inline-block;
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background-color: #f4b400;
+    color: #1f1f35;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 20px;
+}
+
+.card-content {
+    padding: 18px 20px 20px;
+}
+
+.card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-heading h3 {
+    font-size: 1.15rem;
+    margin-bottom: 4px;
+    color: #22223b;
+}
+
+.card-category {
+    font-size: 13px;
+    color: #6b6b80;
+    font-weight: bolder;
+    margin-top: 8px;
+    margin-bottom: 14px;
+}
+
+.rating {
+    background-color: #198754;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.card-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 12px;
+    margin-top: 12px;
+    border-top: 1px solid #eceef2;
+    font-size: 12px;
+    color: #44445a;
+    font-weight: bolder;
+}
+
+.delivery-time::before {
+    content: "⏱️ ";
+}
+
+.rating::before {
+    content: "⭐ ";
+}
+
+.featured::before {
+    content: "⭐ ";
+}
+
+footer {
+    background-color: black;
+    color: white;
+    text-align: center;
+    padding: 45px 7%;
+    font-size: 14px;
+    line-height: 2;
+}
+
+footer p {
+    color: #6b6b80;
+}
+
+@media (max-width: 1100px) {
+    .navbar {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            "logo login"
+            "nav nav";
+        padding: 30px 6%;
+        row-gap: 25px;
+        position: relative;
+    }
+
+    .logo {
+        grid-area: logo;
+        font-size: 28px;
+    }
+
+    .login-btn {
+        grid-area: login;
+        justify-self: end;
+    }
+
+    nav {
+        grid-area: nav;
+        width: 100%;
+        border-top: 1px solid lightgray;
+        padding-top: 20px;
+    }
+
+    nav ul {
+        display: flex;
+        justify-content: space-between;
+        gap: 25px;
+        width: 100%;
+    }
+
+    nav a {
+        padding: 12px 16px;
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 992px) {
+    .restraunt-card {
+        width: calc((100% - 24px) / 2);
+    }
+}
+
+@media (max-width: 767px) {
+    .navbar {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .hero-content h1 {
+        font-size: 1.8rem;
+    }
+
+    .restraunt-card {
+        width: 100%;
+    }
+}
